@@ -10,7 +10,7 @@
     @keyframes out { 0%,72% { opacity:1; } 100% { opacity:0; visibility:hidden; } }
     main { position:relative; width:min(1120px,calc(100% - 32px)); margin:auto; padding:24px 0 42px; }
     .hero { position:relative; min-height:min(700px,calc(100vh - 66px)); display:flex; align-items:flex-end; overflow:hidden; border:2px solid var(--line); border-radius:34px; box-shadow:0 28px 90px rgba(0,0,0,.56),0 0 0 7px rgba(255,40,125,.09);
-      background:linear-gradient(90deg,rgba(9,7,14,.98) 0%,rgba(9,7,14,.60) 46%,rgba(9,7,14,.16) 100%),url("assets/images/negan-couillons-banner.jpg") center/cover no-repeat; }
+      background:#08091a; }
     .hero:after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.72; background:linear-gradient(124deg,transparent 44%,rgba(32,217,242,.18) 44.2%,transparent 44.8%),linear-gradient(20deg,transparent 70%,rgba(255,40,125,.2) 70.2%,transparent 70.8%); mix-blend-mode:screen; }
     .top { position:absolute; top:22px; left:24px; right:24px; z-index:1; display:flex; justify-content:space-between; align-items:center; }
     .tag { display:inline-flex; gap:9px; align-items:center; padding:9px 14px; border:1px solid var(--line); border-radius:999px; background:rgba(9,7,14,.6); backdrop-filter:blur(10px); font-size:.73rem; font-weight:900; letter-spacing:.15em; text-transform:uppercase; }
@@ -1169,3 +1169,67 @@
   .video-frame { border-radius:10px; }
   .video-copy p { font-size:.85rem; }
 }
+
+/* Vice City palette shared by the main site, agenda and video pages. */
+:root {
+  --ink:#08091a !important;
+  --pink:#ff4fa3 !important;
+  --cyan:#12e7ff !important;
+  --yellow:#ffbd59 !important;
+  --white:#f7f4ff !important;
+  --line:rgba(143,151,255,.25) !important;
+  --vice-purple:#21123c;
+}
+html, body { background-color:var(--ink) !important; color:var(--white) !important; }
+body {
+  background-image:
+    radial-gradient(ellipse at 8% 4%,rgba(255,79,163,.16),transparent 34rem),
+    radial-gradient(ellipse at 94% 10%,rgba(18,231,255,.13),transparent 33rem),
+    radial-gradient(ellipse at 50% 100%,rgba(255,189,89,.09),transparent 36rem) !important;
+}
+.site-nav {
+  background:linear-gradient(180deg,#17102d,#08091a) !important;
+  border-bottom-color:rgba(18,231,255,.36) !important;
+}
+.site-nav a {
+  color:#f7f4ff !important;
+  background:linear-gradient(180deg,#251544,#120d28) !important;
+  border-color:rgba(255,79,163,.38) !important;
+}
+.site-nav a:hover { color:#12e7ff !important; border-color:#12e7ff !important; }
+.site-nav a[aria-current="page"] {
+  color:#100a24 !important;
+  background:linear-gradient(135deg,#ff4fa3,#ffbd59) !important;
+  border-color:#ffbd59 !important;
+  box-shadow:0 3px 0 #782c69,inset 0 1px 0 rgba(255,255,255,.45) !important;
+}
+.community-section {
+  color:#f7f4ff !important;
+  background:linear-gradient(145deg,#160f2e 0%,#21123c 52%,#0d1530 100%) !important;
+}
+.community-section:before { background:#12e7ff !important; }
+.section-heading h2 { color:#fff5fb !important; text-shadow:0 3px 28px rgba(255,79,163,.28) !important; }
+.section-heading p { color:#d5c9e8 !important; }
+.community-section .image-panel {
+  background:linear-gradient(150deg,rgba(39,23,69,.9),rgba(10,13,35,.96)) !important;
+  border-color:rgba(18,231,255,.26) !important;
+}
+.community-section .image-panel:hover { border-color:#ff4fa3 !important; box-shadow:0 12px 32px rgba(255,79,163,.17) !important; }
+.planning {
+  background:linear-gradient(145deg,rgba(255,79,163,.10),rgba(18,231,255,.07) 52%,rgba(255,189,89,.07)) !important;
+  border-color:rgba(255,79,163,.36) !important;
+}
+.planning h2, .videos h2 { color:#fff5fb !important; }
+.planning-head p { color:#c8c0dc !important; }
+.live-card { background:linear-gradient(145deg,#1b1234,#0d1026) !important; border-color:rgba(143,151,255,.28) !important; }
+.live-date { color:#ffbd59 !important; }
+a.live-card:hover { border-color:#12e7ff !important; }
+.video-section {
+  background:linear-gradient(145deg,#21123c,#0d1026 72%) !important;
+  border-color:rgba(18,231,255,.30) !important;
+}
+.video-kicker { color:#ff4fa3 !important; }
+.video-copy h1 { color:#fff5fb !important; }
+.video-copy p { color:#d5c9e8 !important; }
+.video-frame { border-color:rgba(18,231,255,.52) !important; }
+footer { color:rgba(215,205,235,.58) !important; }
