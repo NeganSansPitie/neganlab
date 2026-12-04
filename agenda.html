@@ -13,6 +13,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="site.css">
   <style>
+    .agenda-page .planning {
+      margin-top:42px;
+      padding:0;
+      border:0 !important;
+      background:transparent !important;
+      box-shadow:none !important;
+    }
     .planning-calendar {
       width:min(100%,1100px);
       margin:0 auto;
@@ -22,6 +29,7 @@
       background:transparent;
       box-shadow:none;
     }
+    .planning-calendar a { display:block; line-height:0; }
     .planning-calendar img { display:block; width:100%; height:auto; }
     @media(max-width:600px) { .planning-calendar { border-radius:11px; } }
   </style>
@@ -44,14 +52,10 @@
     <a href="videos.html">Vidéos</a>
     <a href="agenda.html" aria-current="page">Agenda</a>
   </nav>
-    <section class="planning" id="live-planning" aria-labelledby="planning-title">
-      <div class="planning-head">
-        <h2 id="planning-title">REJOINS-MOI SUR KICK</h2>
-        <p>Clique sur la bannière pour accéder à ma chaîne Kick.</p>
-      </div>
+    <section class="planning" id="live-planning" aria-label="Chaîne Kick">
       <figure class="planning-calendar">
         <a href="http://kick.com/neganetcouillons" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la chaîne Kick de Negan &amp; Couillons">
-          <img src="assets/images/kick-neganetcouillons.png"
+          <img src="assets/images/kick-neganetcouillons.webp"
                alt="Viens sur Kick — kick.com/neganetcouillons"
                loading="lazy" decoding="async">
         </a>
