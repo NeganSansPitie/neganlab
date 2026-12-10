@@ -10,6 +10,10 @@ create table if not exists public.poll_options (
  id uuid primary key default gen_random_uuid(),
  poll_id uuid not null references public.polls(id) on delete cascade,
  title text not null check (char_length(title) between 1 and 100),
+ release_year integer,
+ genre text not null default '',
+ synopsis text not null default '',
+ ambiance text not null default '',
  image_url text not null,
  aspect_ratio text not null check (aspect_ratio in ('1:1','9:16')),
  created_at timestamptz not null default now()
