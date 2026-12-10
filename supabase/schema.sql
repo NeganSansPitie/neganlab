@@ -51,7 +51,6 @@ as $$ select o.id,count(v.id),sum(count(v.id)) over()::bigint from public.poll_o
 create or replace function public.cast_poll_vote(p_option_id uuid,p_voter_id uuid)
 returns void language plpgsql security definer set search_path=''
 as $$ declare target_poll uuid; begin
- if auth.uid() is not null then raise exception 'Authenticated votes are disabled'; end if;
  select o.poll_id into target_poll from public.poll_options o join public.polls p on p.id=o.poll_id where o.id=p_option_id and p.status='published';
  if target_poll is null then raise exception 'Poll is not open'; end if;
  insert into public.poll_votes(poll_id,option_id,voter_id) values(target_poll,p_option_id,p_voter_id);
@@ -59,7 +58,7 @@ end; $$;
 revoke all on function public.poll_results(uuid) from public;
 grant execute on function public.poll_results(uuid) to anon,authenticated;
 revoke all on function public.cast_poll_vote(uuid,uuid) from public;
-grant execute on function public.cast_poll_vote(uuid,uuid) to anon;
+grant execute on function public.cast_poll_vote(uuid,uuid) to anon,authenticated;
 insert into storage.buckets(id,name,public) values('movie-posters','movie-posters',true) on conflict(id) do nothing;
 create policy poster_admin_upload on storage.objects for insert to authenticated with check(bucket_id='movie-posters' and exists(select 1 from public.poll_admins a where a.user_id=auth.uid()));
 create policy poster_admin_update on storage.objects for update to authenticated using(bucket_id='movie-posters' and exists(select 1 from public.poll_admins a where a.user_id=auth.uid()));
