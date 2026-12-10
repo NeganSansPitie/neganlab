@@ -43,7 +43,7 @@ revoke all on public.poll_votes from anon,authenticated;
 create or replace function public.poll_results(p_poll_id uuid)
 returns table(option_id uuid,vote_count bigint,total_votes bigint)
 language sql stable security definer set search_path=''
-as $$ select o.id,count(v.id),sum(count(v.id)) over() from public.poll_options o join public.polls p on p.id=o.poll_id and p.status='published' left join public.poll_votes v on v.option_id=o.id and v.poll_id=p.id where p.id=p_poll_id group by o.id; $$;
+as $$ select o.id,count(v.id),sum(count(v.id)) over()::bigint from public.poll_options o join public.polls p on p.id=o.poll_id and p.status='published' left join public.poll_votes v on v.option_id=o.id and v.poll_id=p.id where p.id=p_poll_id group by o.id; $$;
 create or replace function public.cast_poll_vote(p_option_id uuid,p_voter_id uuid)
 returns void language plpgsql security definer set search_path=''
 as $$ declare target_poll uuid; begin
