@@ -11,7 +11,7 @@
  document.getElementById("poll-form").onsubmit=async e=>{
   e.preventDefault();const inputs=[...rows.querySelectorAll(".option-edit")];if(inputs.length<2){msg.textContent="Il faut proposer au moins deux films.";return}
   msg.textContent="Création du sondage…";
-  const {data:poll,error}=await db.from("polls").insert({question:document.getElementById("question").value,status:"draft"}).select("id").single();if(error){msg.textContent="Création impossible. Vérifie les droits du compte admin.";return}
+  const {data:poll,error}=await db.from("polls").insert({question:document.getElementById("question").value,status:"draft"}).select("id").single();if(error){console.error("Échec création sondage :",error);msg.textContent="Création impossible : "+error.message;return}
   for(const el of inputs){const file=el.querySelector(".movie-file").files[0],title=el.querySelector(".movie-name").value.trim();const year=Number(el.querySelector(".movie-year").value);
    if(!file||!title||!year){msg.textContent="Complète les informations et choisis une affiche pour chaque film.";return}
    const path=poll.id+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
