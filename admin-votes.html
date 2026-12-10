@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#08091a">
+<title>Administration des votes | Negan & Couillons</title><link rel="stylesheet" href="site.css?v=vice-city-1"><link rel="stylesheet" href="poll.css"></head>
+<body><main class="poll-shell admin-shell">
+<nav class="poll-top"><a href="vote-films.html">← Voir la page de vote</a><span class="eyebrow">ADMINISTRATION PRIVÉE</span></nav>
+<header class="poll-heading"><p class="eyebrow">PAUSE POPCORN</p><h1>Créer un sondage</h1><p>Connecte-toi avec le compte administrateur autorisé.</p></header>
+<div id="admin-message" class="poll-message" role="status"></div>
+<section id="login-panel" class="admin-panel"><form id="login-form"><label>Adresse e-mail<input id="admin-email" type="email" autocomplete="username" required></label><label>Mot de passe<input id="admin-password" type="password" autocomplete="current-password" required></label><button class="poll-button" type="submit">Se connecter</button></form></section>
+<section id="editor-panel" class="admin-panel" hidden>
+<form id="poll-form"><label>Question du sondage<input id="question" maxlength="140" placeholder="Quel film veux-tu voir ?" required></label>
+<div class="admin-options-head"><h2>Films proposés</h2><button id="add-option" class="poll-button secondary" type="button">+ Ajouter un film</button></div>
+<div id="option-editor"></div>
+<button class="poll-button" type="submit">Créer et publier le sondage</button></form>
+<button id="logout" class="poll-button secondary" type="button">Se déconnecter</button>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="poll-admin.js"></script></body></html>

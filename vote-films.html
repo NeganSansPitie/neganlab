@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08091a">
+  <meta name="description" content="Vote pour le prochain film de Pause PopCorn.">
+  <title>Vote Pause PopCorn | Negan & Couillons</title>
+  <link rel="stylesheet" href="site.css?v=vice-city-1"><link rel="stylesheet" href="poll.css">
+</head>
+<body><main class="poll-shell">
+  <nav class="poll-top"><a href="index.html">← Retour au site</a><span class="live"><i></i> EN DIRECT</span></nav>
+  <header class="poll-heading"><p class="eyebrow">PAUSE POPCORN</p><h1 id="poll-title">Chargement du sondage…</h1><p id="poll-subtitle">Choisis ton film préféré.</p></header>
+  <div id="poll-message" class="poll-message" role="status"></div>
+  <section id="poll-options" class="poll-options" aria-live="polite"></section>
+  <p class="poll-footnote">Un vote par navigateur pour ce sondage. Les résultats se mettent à jour automatiquement.</p>
+  <footer>© 2026 Negan & Couillons</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script><script src="poll.js"></script></body></html>
