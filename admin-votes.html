@@ -13,6 +13,11 @@
 <div id="option-editor"></div>
 <button class="poll-button" type="submit">Créer et publier le sondage</button></form>
 <section class="manage-polls"><h2>Gérer les sondages</h2><p>Réinitialiser efface tous les votes du sondage sélectionné.</p><div id="poll-management"><p>Chargement des sondages…</p></div></section>
+<section id="edit-poll-panel" class="manage-polls edit-poll-panel" hidden>
+<h2>Modifier le sondage</h2><form id="edit-poll-form"><label>Question du sondage<input id="edit-question" maxlength="140" required></label><button class="poll-button secondary" type="submit">Enregistrer la question</button></form>
+<div class="admin-options-head"><h3>Films du sondage</h3><button id="edit-add-option" class="poll-button secondary" type="button">+ Ajouter un film</button></div>
+<div id="edit-option-editor"></div><button id="close-edit-poll" class="poll-button secondary" type="button">Fermer la modification</button>
+</section>
 <button id="logout" class="poll-button secondary" type="button">Se déconnecter</button>
 </section>
 </main>
