@@ -64,7 +64,7 @@
  async function removeEditOption(field){
   const id=field.dataset.optionId;
   if(!id){field.remove();msg.textContent="Ajout annulé.";return}
-  const saved=[...editOptions.querySelectorAll(".edit-option[data-option-id]")];
+  const saved=[...editOptions.querySelectorAll('.edit-option[data-option-id]:not([data-option-id=""])')];
   if(saved.length<=2){msg.textContent="Un sondage doit garder au moins deux films.";return}
   const title=field.querySelector(".edit-name").value||"ce film";
   if(!confirm("Retirer « "+title+" » ? Ses votes seront supprimés avec le film."))return;
