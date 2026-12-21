@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#08091a">
-  <meta name="description" content="Les lives de Negan & Couillons sont en pause. Leur retour sera annoncé ici.">
-  <title>Agenda des lives | Negan & Couillons</title>
+  <meta name="description" content="Participe au vote du prochain film et retrouve le chat Kick pour Le Duo du Soir.">
+  <title>Le Duo du Soir | Negan & Couillons</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -13,25 +13,19 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="site.css">
   <style>
-    .agenda-page .planning {
-      margin-top:42px;
-      padding:0;
-      border:0 !important;
-      background:transparent !important;
-      box-shadow:none !important;
-    }
-    .planning-calendar {
-      width:min(100%,1100px);
-      margin:0 auto;
-      overflow:visible;
-      border:0;
-      border-radius:0;
-      background:transparent;
-      box-shadow:none;
-    }
-    .planning-calendar a { display:block; line-height:0; }
-    .planning-calendar img { display:block; width:100%; height:auto; }
-    @media(max-width:600px) { .planning-calendar { border-radius:11px; } }
+    .duo-live { margin:clamp(28px,5vw,56px) auto 0; }
+    .duo-heading { margin:0 0 24px; text-align:center; }
+    .duo-kicker { margin:0 0 8px; color:#ffc52b; font-size:.78rem; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
+    .duo-heading h1 { margin:0; color:#fff8ef; font-size:clamp(2rem,5vw,3.8rem); line-height:1.04; text-shadow:0 0 26px rgba(255,40,125,.38); }
+    .duo-heading p { max-width:720px; margin:14px auto 0; color:#d5c9e8; font-size:1.05rem; line-height:1.6; }
+    .duo-live-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr); gap:18px; align-items:stretch; }
+    .duo-card { min-width:0; padding:18px; border:1px solid rgba(255,40,125,.4); border-radius:20px; background:linear-gradient(150deg,rgba(30,18,53,.96),rgba(8,9,26,.98)); box-shadow:0 14px 36px rgba(0,0,0,.32),0 0 24px rgba(255,40,125,.08); }
+    .duo-card h2 { margin:0 0 14px; color:#fff8ef; font-size:1.2rem; }
+    .duo-frame { display:block; width:100%; min-height:620px; border:1px solid rgba(32,217,242,.3); border-radius:12px; background:#0b0b12; }
+    .duo-chat-frame { min-height:620px; }
+    .duo-open-chat { display:inline-flex; margin-top:12px; color:#20d9f2; font-weight:800; text-underline-offset:3px; }
+    @media(max-width:820px) { .duo-live-grid { grid-template-columns:1fr; } .duo-frame,.duo-chat-frame { min-height:560px; } }
+    @media(max-width:520px) { .duo-card { padding:13px; border-radius:15px; } .duo-frame,.duo-chat-frame { min-height:520px; } }
   </style>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-W8XF37D90E"></script>
@@ -45,21 +39,30 @@
 <body>
   <main class="agenda-page">
   <section class="hero" aria-label="Negan & Couillons">
-    <img class="hero-banner" src="assets/images/negan-couillons-banner-neon.jpg" alt="Bannière L’univers des couillons - Vice City">
+    <img class="hero-banner" src="assets/images/negan-couillons-banner-neon.jpg" alt="Bannière néon NEGAN & COUILLONS">
   </section>
   <nav class="site-nav" aria-label="Navigation principale">
     <a href="index.html">Accueil</a>
     <a href="videos.html">Vidéos</a>
     <a href="agenda.html" aria-current="page">Agenda</a>
   </nav>
-    <section class="planning" id="live-planning" aria-label="Chaîne Kick">
-      <figure class="planning-calendar">
-        <a href="http://kick.com/neganetcouillons" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir la chaîne Kick de Negan &amp; Couillons">
-          <img src="assets/images/kick-neganetcouillons.webp"
-               alt="Viens sur Kick — kick.com/neganetcouillons"
-               loading="lazy" decoding="async">
-        </a>
-      </figure>
+    <section class="duo-live" id="live-planning" aria-labelledby="duo-title">
+      <header class="duo-heading">
+        <p class="duo-kicker">Prochain live · <time datetime="2026-12-27T21:00:00+01:00">dimanche 27 décembre 2026 à 21 h</time></p>
+        <h1 id="duo-title">Le Duo du Soir</h1>
+        <p>Vote pour choisir le film du live et retrouve la discussion dans le chat Kick.</p>
+      </header>
+      <div class="duo-live-grid">
+        <section class="duo-card" aria-labelledby="vote-title">
+          <h2 id="vote-title">Vote du film</h2>
+          <iframe class="duo-frame" src="https://widgets.kickbot.com/external/widget/b63aff31-5fca-4b00-a265-e4eb3e2e78fc" title="Vote pour le film du Duo du Soir" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+        </section>
+        <section class="duo-card" aria-labelledby="chat-title">
+          <h2 id="chat-title">Chat Kick</h2>
+          <iframe class="duo-frame duo-chat-frame" src="https://kick.com/popout/neganetcouillons/chat" title="Chat Kick de Negan & Couillons" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+          <a class="duo-open-chat" href="https://kick.com/popout/neganetcouillons/chat" target="_blank" rel="noopener noreferrer">Ouvrir le chat Kick dans un nouvel onglet</a>
+        </section>
+      </div>
     </section>
     <footer>© 2026 Negan &amp; Couillons</footer>
   </main>
