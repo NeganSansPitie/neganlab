@@ -18,6 +18,8 @@
     .duo-kicker { margin:0 0 8px; color:#ffc52b; font-size:.78rem; font-weight:900; letter-spacing:.18em; text-transform:uppercase; }
     .duo-heading h1 { margin:0; color:#fff8ef; font-size:clamp(2rem,5vw,3.8rem); line-height:1.04; text-shadow:0 0 26px rgba(255,40,125,.38); }
     .duo-heading p { max-width:720px; margin:14px auto 0; color:#d5c9e8; font-size:1.05rem; line-height:1.6; }
+    .duo-heading .duo-vote-help { color:#fff8ef; font-size:.96rem; }
+    .duo-vote-help code { padding:2px 7px; border:1px solid rgba(32,217,242,.38); border-radius:6px; background:rgba(32,217,242,.1); color:#20d9f2; font-weight:800; }
     .duo-live-grid { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(290px,.85fr); gap:18px; align-items:stretch; }
     .duo-card { min-width:0; padding:18px; border:1px solid rgba(255,40,125,.4); border-radius:20px; background:linear-gradient(150deg,rgba(30,18,53,.96),rgba(8,9,26,.98)); box-shadow:0 14px 36px rgba(0,0,0,.32),0 0 24px rgba(255,40,125,.08); }
     .duo-card h2 { margin:0 0 14px; color:#fff8ef; font-size:1.2rem; }
@@ -51,6 +53,7 @@
         <p class="duo-kicker">Prochain live · <time datetime="2026-12-27T21:00:00+01:00">dimanche 27 décembre 2026 à 21 h</time></p>
         <h1 id="duo-title">Le Duo du Soir</h1>
         <p>Vote pour choisir le film du live et retrouve la discussion dans le chat Kick.</p>
+        <p class="duo-vote-help">Dans le chat, écris <code>!vote 2</code> (en remplaçant 2 par le numéro de ton film), ou envoie simplement le numéro.</p>
       </header>
       <div class="duo-live-grid">
         <section class="duo-card" aria-labelledby="vote-title">
