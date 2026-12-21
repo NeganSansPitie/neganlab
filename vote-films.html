@@ -22,17 +22,14 @@
     .duo-vote-frame { display:block; width:100%; max-width:1500px; height:auto; aspect-ratio:16/9; margin:0 auto; border:1px solid #20d9f244; border-radius:12px; background:#090a10; }
     .duo-chat-frame { display:block; width:min(100%,920px); height:min(72vh,720px); min-height:480px; margin:0 auto; border:1px solid #20d9f244; border-radius:12px; background:#090a10; }
     .duo-chat-help { margin:0 0 10px; }
-    .duo-open-chat,.duo-open-vote { display:inline-flex; align-items:center; justify-content:center; min-height:46px; margin:0 0 14px; padding:10px 16px; border:1px solid #20d9f277; border-radius:10px; background:#20d9f214; color:var(--poll-cyan); font-weight:800; text-decoration:none; text-align:center; }
-    .duo-open-chat:hover,.duo-open-vote:hover { background:#20d9f22b; }
-    @media(max-width:820px) {
+     @media(max-width:820px) {
       .poll-shell { width:calc(100% - 20px); padding-top:18px; }
       .poll-top { align-items:flex-start; flex-direction:column; margin-bottom:24px; }
       .duo-heading { margin-bottom:20px; }
       .duo-embed-card { padding:10px; border-radius:14px; }
       .duo-vote-frame { width:100%; aspect-ratio:16/9; border-radius:9px; }
       .duo-chat-frame { width:100%; height:min(70svh,640px); min-height:420px; border-radius:9px; }
-      .duo-open-chat,.duo-open-vote { width:100%; }
-    }
+     }
   </style>
 </head>
 <body class="vote-page">
@@ -47,8 +44,7 @@
     <div class="duo-embed-grid">
       <section class="duo-embed-card" aria-labelledby="kick-vote-title">
         <h2 id="kick-vote-title">Vote du film</h2>
-        <a class="duo-open-vote" href="https://widgets.kickbot.com/external/widget/b63aff31-5fca-4b00-a265-e4eb3e2e78fc" target="_blank" rel="noopener noreferrer">Ouvrir le vote dans un nouvel onglet</a>
-        <iframe class="duo-embed-frame duo-vote-frame" src="https://widgets.kickbot.com/external/widget/b63aff31-5fca-4b00-a265-e4eb3e2e78fc" title="Vote KickBot pour Le Duo du Soir" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+         <iframe class="duo-embed-frame duo-vote-frame" src="https://widgets.kickbot.com/external/widget/b63aff31-5fca-4b00-a265-e4eb3e2e78fc" title="Vote KickBot pour Le Duo du Soir" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
       </section>
       <section class="duo-embed-card" aria-labelledby="kick-chat-title">
         <h2 id="kick-chat-title">Chat Kick</h2>
