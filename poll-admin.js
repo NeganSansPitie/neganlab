@@ -13,8 +13,28 @@
   const {data,error}=await db.from("polls").select("id,question,status,created_at").order("created_at",{ascending:false});
   if(error){management.textContent="Impossible de charger la liste des sondages.";return}
   if(!data?.length){management.innerHTML="<p>Aucun sondage pour le moment.</p>";return}
-  management.innerHTML=data.map(p=>'<article class="managed-poll"><div><strong>'+esc(p.question)+'</strong><span class="poll-status">'+(p.status==="published"?"Publié":p.status==="closed"?"Terminé":"Brouillon")+'</span></div><div class="managed-actions"><button class="poll-button secondary edit-poll" type="button" data-poll="'+esc(p.id)+'">Modifier</button><button class="poll-button secondary reset-poll" type="button" data-poll="'+esc(p.id)+'">Réinitialiser les votes</button></div></article>').join("");
+  management.innerHTML=data.map(p=>'<article class="managed-poll"><div><strong>'+esc(p.question)+'</strong><span class="poll-status">'+(p.status==="published"?"Publié":p.status==="closed"?"Terminé":"Brouillon")+'</span></div><div class="managed-actions"><button class="poll-button secondary edit-poll" type="button" data-poll="'+esc(p.id)+'">Modifier</button><button class="poll-button secondary reset-poll" type="button" data-poll="'+esc(p.id)+'">Réinitialiser les votes</button><button class="poll-button secondary delete-poll" type="button" data-poll="'+esc(p.id)+'">Supprimer le sondage</button></div></article>').join("");
   management.querySelectorAll(".edit-poll").forEach(button=>button.onclick=()=>openEditPoll(button.dataset.poll));
+  management.querySelectorAll(".delete-poll").forEach(button=>button.onclick=async()=>{
+   const poll=data.find(p=>p.id===button.dataset.poll);
+   if(!poll)return;
+   if(!confirm("Supprimer définitivement le sondage « "+poll.question+" » ? Les films, affiches et votes associés seront supprimés. Cette action est irréversible."))return;
+   button.disabled=true;msg.textContent="Suppression du sondage…";
+   const {data:options,error:optionsError}=await db.from("poll_options").select("id,image_url").eq("poll_id",poll.id);
+   if(optionsError){msg.textContent="Impossible de récupérer les films : "+optionsError.message;button.disabled=false;return}
+   const {error:resetError}=await db.rpc("reset_poll_votes",{p_poll_id:poll.id});
+   if(resetError){msg.textContent="Impossible de supprimer les votes : "+resetError.message;button.disabled=false;return}
+   if(options?.length){
+    const {error:deleteOptionsError}=await db.from("poll_options").delete().eq("poll_id",poll.id);
+    if(deleteOptionsError){msg.textContent="Impossible de supprimer les films : "+deleteOptionsError.message;button.disabled=false;return}
+   }
+   const {error:deletePollError}=await db.from("polls").delete().eq("id",poll.id);
+   if(deletePollError){msg.textContent="Impossible de supprimer le sondage : "+deletePollError.message;button.disabled=false;return}
+   for(const option of options||[])await removePoster(option.image_url);
+   if(editingPollId===poll.id){editPanel.hidden=true;editingPollId=null;editOptions.innerHTML=""}
+   msg.textContent="Sondage « "+poll.question+" » supprimé avec ses films et ses votes.";
+   await loadManagedPolls();
+  });
   management.querySelectorAll(".reset-poll").forEach(button=>button.onclick=async()=>{
    const question=data.find(p=>p.id===button.dataset.poll)?.question||"ce sondage";
    if(!confirm("Effacer tous les votes de « "+question+" » ? Cette action ne peut pas être annulée."))return;
