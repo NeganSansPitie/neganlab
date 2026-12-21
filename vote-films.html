@@ -5,22 +5,32 @@
   <meta name="theme-color" content="#08091a">
   <meta name="description" content="Vote en direct dans le chat Kick pour Le Duo du Soir, l’émission Pause PopCorn.">
   <title>Le Duo du Soir | Vote Pause PopCorn | Negan & Couillons</title>
-  <link rel="stylesheet" href="site.css?v=vice-city-1">
   <link rel="stylesheet" href="poll.css?v=popcorn-cinema-2">
   <style>
+    .poll-shell { width:min(1500px,calc(100% - 40px)); }
+    .poll-top { gap:12px; flex-wrap:wrap; margin-bottom:clamp(22px,4vw,44px); }
     .duo-heading .eyebrow { margin-bottom:8px; }
     .duo-heading h1 { margin:.25em 0; }
     .duo-heading .duo-date { color:var(--poll-gold); font-weight:800; }
-    .duo-vote-help { color:var(--poll-muted); line-height:1.55; }
+    .duo-vote-help,.duo-chat-help { color:var(--poll-muted); line-height:1.55; }
     .duo-vote-help code { padding:2px 7px; border:1px solid #20d9f250; border-radius:6px; background:#20d9f214; color:var(--poll-cyan); font-weight:800; }
     .duo-embed-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
-    .duo-embed-card { min-width:0; padding:16px; border:1px solid #ff287d55; border-radius:18px; background:linear-gradient(145deg,#17132a,#0d1220); box-shadow:0 14px 36px #0005,0 0 24px #ff287d12; }
+    .duo-embed-card { min-width:0; padding:clamp(12px,2vw,20px); border:1px solid #ff287d55; border-radius:18px; background:linear-gradient(145deg,#17132a,#0d1220); box-shadow:0 14px 36px #0005,0 0 24px #ff287d12; }
     .duo-embed-card h2 { margin:0 0 12px; color:var(--poll-text); font-size:1.2rem; }
-    .duo-embed-frame { display:block; width:100%; height:620px; border:1px solid #20d9f244; border-radius:12px; background:#090a10; }
-    .duo-chat-help { margin:0 0 10px; color:var(--poll-muted); line-height:1.55; }
-    .duo-open-chat { display:inline-flex; align-items:center; justify-content:center; min-height:46px; margin:0 0 14px; padding:10px 16px; border:1px solid #20d9f277; border-radius:10px; background:#20d9f214; color:var(--poll-cyan); font-weight:800; text-decoration:none; }
-    .duo-open-chat:hover { background:#20d9f22b; }
-    @media(max-width:680px) { .duo-embed-card { padding:12px; } .duo-embed-frame { height:560px; } }
+    .duo-vote-frame { display:block; width:100%; max-width:1500px; height:auto; aspect-ratio:16/9; margin:0 auto; border:1px solid #20d9f244; border-radius:12px; background:#090a10; }
+    .duo-chat-frame { display:block; width:min(100%,920px); height:min(72vh,720px); min-height:480px; margin:0 auto; border:1px solid #20d9f244; border-radius:12px; background:#090a10; }
+    .duo-chat-help { margin:0 0 10px; }
+    .duo-open-chat,.duo-open-vote { display:inline-flex; align-items:center; justify-content:center; min-height:46px; margin:0 0 14px; padding:10px 16px; border:1px solid #20d9f277; border-radius:10px; background:#20d9f214; color:var(--poll-cyan); font-weight:800; text-decoration:none; text-align:center; }
+    .duo-open-chat:hover,.duo-open-vote:hover { background:#20d9f22b; }
+    @media(max-width:680px) {
+      .poll-shell { width:calc(100% - 20px); padding-top:18px; }
+      .poll-top { align-items:flex-start; flex-direction:column; margin-bottom:24px; }
+      .duo-heading { margin-bottom:20px; }
+      .duo-embed-card { padding:10px; border-radius:14px; }
+      .duo-vote-frame { width:100%; aspect-ratio:16/9; border-radius:9px; }
+      .duo-chat-frame { width:100%; height:min(70svh,640px); min-height:420px; border-radius:9px; }
+      .duo-open-chat,.duo-open-vote { width:100%; }
+    }
   </style>
 </head>
 <body class="vote-page">
@@ -35,13 +45,14 @@
     <div class="duo-embed-grid">
       <section class="duo-embed-card" aria-labelledby="kick-vote-title">
         <h2 id="kick-vote-title">Vote du film</h2>
-        <iframe class="duo-embed-frame" src="https://widgets.kickbot.com/external/widget/b63aff31-5fca-4b00-a265-e4eb3e2e78fc" title="Vote KickBot pour Le Duo du Soir" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+        <a class="duo-open-vote" href="https://widgets.kickbot.com/external/widget/b63aff31-5fca-4b00-a265-e4eb3e2e78fc" target="_blank" rel="noopener noreferrer">Ouvrir le vote dans un nouvel onglet</a>
+        <iframe class="duo-embed-frame duo-vote-frame" src="https://widgets.kickbot.com/external/widget/b63aff31-5fca-4b00-a265-e4eb3e2e78fc" title="Vote KickBot pour Le Duo du Soir" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
       </section>
       <section class="duo-embed-card" aria-labelledby="kick-chat-title">
         <h2 id="kick-chat-title">Chat Kick</h2>
         <p class="duo-chat-help">Pour te connecter avec Google et écrire dans le chat, ouvre-le dans un nouvel onglet. La connexion Google est bloquée dans le lecteur intégré.</p>
         <a class="duo-open-chat" href="https://kick.com/popout/neganetcouillons/chat" target="_blank" rel="noopener noreferrer">Se connecter et écrire dans le chat Kick</a>
-        <iframe class="duo-embed-frame" src="https://kick.com/popout/neganetcouillons/chat" title="Chat Kick de Negan & Couillons" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
+        <iframe class="duo-embed-frame duo-chat-frame" src="https://kick.com/popout/neganetcouillons/chat" title="Chat Kick de Negan & Couillons" loading="lazy" allow="clipboard-read; clipboard-write"></iframe>
       </section>
     </div>
     <footer>© 2026 Negan & Couillons</footer>
